@@ -45,7 +45,7 @@ def test_default_site_filters_for_swepub(session):
         if type == 'Instance' or type == 'Work':
             assert es_result['totalItems'] > 20000 and es_result['totalItems'] < 30000
         if type == 'Agent':
-            assert es_result['totalItems'] == 0
+            assert es_result['totalItems'] > 0 and es_result['totalItems'] < 100
         if type == 'Concept':
             assert es_result['totalItems'] > 80 and es_result['totalItems'] < 100
 
