@@ -284,7 +284,7 @@ def test_search_contributor_2(session):
     assert result.status_code == 200
 
     es_result = result.json()
-    assert es_result['totalItems'] == 1 # Matching ID: p60wv08128rft37
+    assert es_result['totalItems'] == 2 # Matching IDs: p60wv08128rft37, gzrh08ss12q620z
 
 def test_search_contributor_3(session):
     query_params = {'_q': 'contributor:lars contributor:andersson',
