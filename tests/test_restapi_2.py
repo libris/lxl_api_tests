@@ -491,6 +491,24 @@ def test_search_identifier_4(session):
    es_result = result.json()
    assert es_result['totalItems'] == 1 # Matching IDs: wd6r4jm75f0xvk7
 
+def test_search_swepub_derivedFrom_identifier(session):
+    default_filters = {'defaultSiteFilters': [{'filter': 'meta.inDataset:"https://id.kb.se/dataset/swepub"'}]}
+
+    for type in ['Work', 'Instance']:
+        for id_query in ['oai:DiVA.org:sh-61485', 'identifier:(oai:DiVA.org:sh-61485)']:
+            # meta.derivedFrom.identifiedBy.value
+            query_params = {'_q': f'type:{type} {id_query}',
+                            '_appConfig': json.dumps(default_filters)}
+            result = session.get(FIND_API,
+                                 params=query_params)
+            assert result.status_code == 200
+
+            es_result = result.json()
+
+            print(es_result['items'][0]['@id'])
+
+            assert es_result['totalItems'] == 1  # Matching ID: p98c1s8jm0kvw6hp
+
 def test_search_isbn_variants(session):
     for filter in ['identifier', 'isxn', 'isbn']:
         for value in ['9789178034239',
